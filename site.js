@@ -33,7 +33,7 @@
       "how.alt.3": "The juice bar, with a view of the trees",
       "cls.eyebrow": "The classes",
       "cls.title": "Three classes. One ritual.",
-      "cls.lead": "Weekday mornings at 6, 7 and 8, weekday evenings from 5 to 7, and Saturdays at 8, 9 and 10.",
+      "cls.lead": "Weekday mornings at 6, 7 and 8, weekday evenings at 6 and 7 (plus pilates on Wednesdays at 5), and Saturdays at 8, 9 and 11.",
       "cls.hiit.t": "Kettlebell HIIT",
       "cls.hiit.d": "Short, intense intervals with kettlebells for strength and conditioning.",
       "cls.tramp.t": "Trampoline",
@@ -70,8 +70,8 @@
       "faq.5.q": "Where are you and when are you open?",
       "faq.5.a": "Tv 39D #74-105, 4th floor, Laureles - Estadio, Medellín. Monday to Friday 6:00 to 21:00, Saturday 8:00 to 20:00, Sunday closed. <a href=\"/location\">See the map</a>.",
       "cta.book": "Book my free class",
-      "bar.soon": "Grand opening in {n} days · Tuesday 1 December",
-      "bar.tomorrow": "Grand opening tomorrow · Tuesday 1 December",
+      "bar.soon": "Grand opening in {n} days · Wednesday 2 December",
+      "bar.tomorrow": "Grand opening tomorrow · Wednesday 2 December",
       "bar.open": "Now open in Laureles",
       "bar.cta": "Your first class is free",
       "sticky.cta": "Book your free class",
@@ -96,7 +96,7 @@
       "nav.schedule": "Classes",
       "nav.cta": "Free class",
 
-      "hero.eyebrow": "Opening Tuesday, 1 December",
+      "hero.eyebrow": "Opening Wednesday, 2 December",
       "hero.title": "Where the body <em>finds its balance</em>",
       "hero.lead": "HIIT, trampoline and pilates classes, with a Recovery session included after every class: sauna and cold plunge. Then refuel at the juice bar. In Laureles, Medellín.",
       "hero.cta1": "Book your free first class",
@@ -246,7 +246,7 @@
       "how.alt.3": "La barra de jugos, con vista a los árboles",
       "cls.eyebrow": "Las clases",
       "cls.title": "Tres clases. Un solo ritual.",
-      "cls.lead": "Entre semana a las 6, 7 y 8 de la mañana y de 5 a 7 de la tarde. Sábados a las 8, 9 y 10.",
+      "cls.lead": "Entre semana a las 6, 7 y 8 de la mañana y a las 6 y 7 de la noche (y pilates los miércoles a las 5 p. m.). Sábados a las 8, 9 y 11.",
       "cls.hiit.t": "HIIT con kettlebells",
       "cls.hiit.d": "Intervalos cortos e intensos con kettlebells para fuerza y resistencia.",
       "cls.tramp.t": "Trampolín",
@@ -283,8 +283,8 @@
       "faq.5.q": "¿Dónde están y qué horario tienen?",
       "faq.5.a": "Tv 39D #74-105, piso 4, Laureles - Estadio, Medellín. Lunes a viernes de 6:00 a 21:00, sábados de 8:00 a 20:00, domingos cerrado. <a href=\"/location\">Ver el mapa</a>.",
       "cta.book": "Reservar mi clase gratis",
-      "bar.soon": "Gran apertura en {n} días · martes 1 de diciembre",
-      "bar.tomorrow": "Gran apertura mañana · martes 1 de diciembre",
+      "bar.soon": "Gran apertura en {n} días · miércoles 2 de diciembre",
+      "bar.tomorrow": "Gran apertura mañana · miércoles 2 de diciembre",
       "bar.open": "Ya abrimos en Laureles",
       "bar.cta": "Tu primera clase es gratis",
       "sticky.cta": "Reserva tu clase gratis",
@@ -309,7 +309,7 @@
       "nav.schedule": "Clases",
       "nav.cta": "Clase gratis",
 
-      "hero.eyebrow": "Abrimos el martes 1 de diciembre",
+      "hero.eyebrow": "Abrimos el miércoles 2 de diciembre",
       "hero.title": "Donde el cuerpo <em>encuentra su equilibrio</em>",
       "hero.lead": "Clases de HIIT, trampolín y pilates, con una sesión de Recovery incluida después de cada clase: sauna y cold plunge. Luego, recarga en la barra de jugos. En Laureles, Medellín.",
       "hero.cta1": "Reserva tu primera clase gratis",
@@ -478,8 +478,8 @@
 
   /* ---------- opening bar (every page) and phone booking button ----------
      The bar counts down to opening day, then says "now open" through December, then just offers the free class.
-     Times are Medellín (UTC-5): opening day starts at 05:00 UTC on 1 December 2026. */
-  var OPENING = Date.UTC(2026, 11, 1, 5), BAR_OPEN_UNTIL = Date.UTC(2027, 0, 1, 5);
+     Times are Medellín (UTC-5): opening day starts at 05:00 UTC on 2 December 2026. */
+  var OPENING = Date.UTC(2026, 11, 2, 5), BAR_OPEN_UNTIL = Date.UTC(2027, 0, 1, 5);
   var onSchedule = /^\/schedule/.test(location.pathname);
   var bookHref = onSchedule ? "#horario" : "/schedule";
   var bar = document.createElement("a");

@@ -7,7 +7,7 @@
   "use strict";
 
   /* ---------- launch settings ---------- */
-  var OPENING = Date.UTC(2026, 11, 1);        /* Tuesday 1 December 2026: first day of classes */
+  var OPENING = Date.UTC(2026, 11, 2);        /* Wednesday 2 December 2026: first day of classes */
   var FOUNDING_END = OPENING;                 /* no founding class price: classes are $60.000 and the first class is free */
   var PRICE_REG = 60000;                      /* COP, regular price per class */
   var PRICE_FOUNDING = 40000;                 /* COP, founding price (unused while FOUNDING_END = OPENING) */
@@ -205,25 +205,27 @@
     tramp: { el: "air", who: ["Stefi", "Diana"] },
     pil: { el: "earth", who: ["Camila"] }
   };
-  /* weekday rotation, by start hour: Mon & Thu = A, Tue & Fri = B, Wed = C.
-     Evening pilates is paused for now (A 19:00, B 17:00, C 18:00 were pilates). */
-  var A = { 6: "hiit", 7: "tramp", 8: "pil", 17: "tramp", 18: "hiit" };
-  var B = { 6: "tramp", 7: "pil", 8: "hiit", 18: "tramp", 19: "hiit" };
-  var C = { 6: "pil", 7: "hiit", 8: "tramp", 17: "hiit", 19: "tramp" };
-  var ROTA = [A, B, C, A, B];
-  var ROW = { 6: 0, 7: 1, 8: 2, 17: 3, 18: 4, 19: 5 };   /* keeps the weekday trampoline split between Stefi and Diana (5 each) */
-  /* Saturday: three morning classes. The order rotates every week so each class gets each time,
-     and the trampoline class alternates between Stefi and Diana. */
-  var SAT_HOURS = [8, 9, 10];
-  var SAT_ORDERS = [["pil", "hiit", "tramp"], ["hiit", "tramp", "pil"], ["tramp", "pil", "hiit"]];
-  /* one-off changes for a specific date: { "YYYY-MM-DD": { hour: class or null } } */
+  /* the weekly timetable, by day (Monday = 0 … Saturday = 5) and start hour: [class, instructor].
+     Classes start Wednesday 2 December 2026. */
+  var WEEK = [
+    { 6: ["pil", "Camila"], 7: ["hiit", "Stefi"], 8: ["tramp", "Stefi"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Diana"] },           /* Monday */
+    { 6: ["hiit", "Juan Pablo"], 7: ["pil", "Camila"], 8: ["tramp", "Juan Pablo"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] }, /* Tuesday (8:00 trampoline instructor to be confirmed) */
+    { 6: ["hiit", "Stefi"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 17: ["pil", "Camila"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] }, /* Wednesday */
+    { 6: ["hiit", "Juan Pablo"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] },     /* Thursday */
+    { 6: ["hiit", "Stefi"], 8: ["tramp", "Stefi"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Diana"] },                                 /* Friday */
+    { 8: ["hiit", "Juan Pablo"], 9: ["tramp", "Stefi"], 11: ["pil", "Camila"] }                                                           /* Saturday */
+  ];
+  /* classes that only start on a given date: "day-hour": "YYYY-MM-DD" (Camila's Monday 6:00 and Tuesday 7:00 pilates) */
+  var STARTS = { "0-6": "2026-12-15", "1-7": "2026-12-15" };
+  /* one-off changes for a specific date: { "YYYY-MM-DD": { hour: [class, instructor] or null } }
+     Until 15 December, Thursday pilates is at 6:00 and HIIT at 7:00. */
   var OVERRIDES = {
-    "2026-12-03": { 6: "pil", 8: "hiit" },   /* Camila can't do Thursday 8am in the first two weeks: pilates and HIIT swap */
-    "2026-12-10": { 6: "pil", 8: "hiit" }
+    "2026-12-03": { 6: ["pil", "Camila"], 7: ["hiit", "Juan Pablo"] },
+    "2026-12-10": { 6: ["pil", "Camila"], 7: ["hiit", "Juan Pablo"] }
   };
   var HOLD_MS = 15 * 60 * 1000;   /* spot held while paying online */
   var PROMO = "PRIMERA";          /* demo-only code */
-  var POPULAR = { 6: 7, 7: 6, 8: 5, 9: 9, 10: 7, 17: 6, 18: 9, 19: 4 };   /* demo-only sample bookings */
+  var POPULAR = { 6: 7, 7: 6, 8: 5, 9: 9, 10: 7, 11: 6, 17: 6, 18: 9, 19: 4 };   /* demo-only sample bookings */
 
   /* ---------- time: everything is Medellín wall-clock time (UTC-5, no daylight saving) ---------- */
   var DAY = 864e5, HOUR = 36e5, TZ_MS = 5 * HOUR;
@@ -256,19 +258,11 @@
   function until(h) { return hm(h + 2) + " " + ap(h + 2); }   /* the free spa time runs until 2 hours after class start */
   function money(n) { return L() === "es" ? "$" + n.toLocaleString("es-CO") : "$" + n.toLocaleString("en-US"); }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  var FIRST_SAT = OPENING + ((6 - new Date(OPENING).getUTCDay() + 7) % 7) * DAY;   /* first Saturday with classes */
-  function saturdayNumber(day) { return Math.round((day.getTime() - FIRST_SAT) / (7 * DAY)); }
-  function mod(a, n) { return ((a % n) + n) % n; }
   /* the classes on a given day: { hour: { type, who } } */
   function dayPlan(day, i) {
-    var plan = {}, ov = OVERRIDES[ymd(day)] || {}, h;
-    if (i === 5) {
-      var k = saturdayNumber(day), order = SAT_ORDERS[mod(k, 3)];
-      SAT_HOURS.forEach(function (hr, j) { plan[hr] = { type: order[j], who: order[j] === "tramp" ? TYPES.tramp.who[mod(k + 1, 2)] : TYPES[order[j]].who[0] }; });   /* Diana first: the opening week has no Monday, which is hers */
-    } else {
-      for (h in ROTA[i]) { var ty = ROTA[i][h]; plan[h] = { type: ty, who: TYPES[ty].who[(i + ROW[h]) % TYPES[ty].who.length] }; }
-    }
-    for (h in ov) { if (ov[h]) plan[h] = { type: ov[h], who: TYPES[ov[h]].who[0] }; else delete plan[h]; }
+    var plan = {}, ov = OVERRIDES[ymd(day)] || {}, d = ymd(day), h, w = WEEK[i] || {};
+    for (h in w) { var from = STARTS[i + "-" + h]; if (!from || d >= from) plan[h] = { type: w[h][0], who: w[h][1] }; }
+    for (h in ov) { if (ov[h]) plan[h] = { type: ov[h][0], who: ov[h][1] }; else delete plan[h]; }
     return plan;
   }
   /* with Vorzal's timetable each class carries its own price; the built-in one goes by date */
