@@ -18,6 +18,10 @@
   var PAYMENTS_LIVE = true;                   /* true: classes, spots and online payment run on Vorzal (see README, "Booking and payments") */
   var VORZAL = "https://www.vorzal.com/api/classes/element_health_club";   /* the club's timetable and bookings in Vorzal */
   var DEMO = /[?&]demo=1(&|$)/.test(location.search);
+  /* Recovery (sauna and cold plunge after class) opens on this date. Classes before it don't show Recovery,
+     and the page's Recovery copy switches on by itself from this day. */
+  var RECOVERY_FROM = Date.UTC(2026, 11, 15);
+  function recOn(day) { return day.getTime() >= RECOVERY_FROM; }
   var PAY = PAYMENTS_LIVE || DEMO;            /* show the pay-online flow; switched off if Vorzal can't be reached */
   var live = null;                            /* the classes Vorzal sent; null until they arrive */
   var loading = PAYMENTS_LIVE && !DEMO;
@@ -30,6 +34,13 @@
   /* ---------- copy ---------- */
   var S = {
     en: {
+      "hero.title@norec": "Move for an hour. <em>Book in under a minute.</em>",
+      "hero.lead@norec": "Every class is one hour, in small groups of 16 at most. Pick a time and reserve your spot in under a minute.",
+      "how.s1b@norec": "Choose a day and time. Every class shows who's teaching.",
+      "offer.post@norec": "After that: {p} per class, or 3 classes in 7 days for {k}.",
+      "cta.text": "Book online in a minute, Recovery included. Questions first? Message us on WhatsApp.",
+      "cta.text@norec": "Book online in a minute. Questions first? Message us on WhatsApp.",
+      "meta.description@norec": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Your first class is free. Book online.",
       "meta.title": "Classes · Element Health Club",
       "meta.description": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Free, optional sauna and cold plunge after every class. Book and pay online.",
       "nav.schedule": "Classes", "nav.cta": "Book a class",
@@ -109,6 +120,13 @@
       "wa.waiver": "I accept the health waiver and the cancellation policy."
     },
     es: {
+      "hero.title@norec": "Una hora para moverte. <em>Reserva en menos de un minuto.</em>",
+      "hero.lead@norec": "Cada clase dura una hora, en grupos de máximo 16 personas. Elige un horario y reserva tu cupo en menos de un minuto.",
+      "how.s1b@norec": "Escoge el día y la hora. Cada clase muestra quién la dicta.",
+      "offer.post@norec": "Después: {p} por clase, o 3 clases en 7 días por {k}.",
+      "cta.text": "Reserva en línea en un minuto, con Recovery incluido. ¿Tienes preguntas? Escríbenos por WhatsApp.",
+      "cta.text@norec": "Reserva en línea en un minuto. ¿Tienes preguntas? Escríbenos por WhatsApp.",
+      "meta.description@norec": "Mira las clases de HIIT, trampolín y mat pilates de esta semana en Laureles, Medellín. Tu primera clase es gratis. Reserva en línea.",
       "meta.title": "Clases · Element Health Club",
       "meta.description": "Consulta las clases de HIIT, trampolín y pilates en colchoneta de esta semana en Laureles, Medellín. Sauna y cold plunge gratis y opcionales después de cada clase. Reserva y paga en línea.",
       "nav.schedule": "Clases", "nav.cta": "Reserva tu clase",
@@ -192,7 +210,8 @@
   /* keys ending in "@pre" replace their plain version until online payment is switched on */
   function t(k, v) {
     var d = S[L()];
-    if (!PAY && (d[k + "@pre"] != null || S.en[k + "@pre"] != null)) k += "@pre";
+    if (!REC_NOW && (d[k + "@norec"] != null || S.en[k + "@norec"] != null)) k += "@norec";
+    else if (!PAY && (d[k + "@pre"] != null || S.en[k + "@pre"] != null)) k += "@pre";
     var s = d[k];
     if (s == null) s = S.en[k] != null ? S.en[k] : k;
     return v ? s.replace(/\{(\w+)\}/g, function (m, x) { return v[x] != null ? v[x] : m; }) : s;
@@ -235,6 +254,7 @@
     return new Date(Date.now() - TZ_MS);
   }
   var NOW = nowBog();
+  var REC_NOW = NOW.getTime() >= RECOVERY_FROM;   /* page copy: Recovery is open today */
   function dayStart(d) { return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); }
   var OPEN_MON = OPENING - ((new Date(OPENING).getUTCDay() + 6) % 7) * DAY;   /* Monday of the opening week */
   function currentMonday() {
@@ -329,6 +349,8 @@
 
   /* ---------- static text ---------- */
   function applyStatic() {
+    var rit = document.querySelector(".ritual"); if (rit) rit.hidden = !REC_NOW;
+    var ks = document.querySelector('[data-s="know.s"]'); if (ks) ks.parentElement.hidden = !REC_NOW;
     document.title = t("meta.title");
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t("meta.description"));
     document.querySelectorAll("[data-s]").forEach(function (el) { el.textContent = t(el.getAttribute("data-s")); });
@@ -367,7 +389,7 @@
     var offer = $("offer");   /* the welcome offer: first class free, then the regular price or the 3-class pack */
     offer.hidden = false;
     offer.innerHTML = '<span class="offer-tag">' + esc(t("offer.tag")) + "</span><span>" + esc(t("offer.post", { p: money(PRICE_REG), k: money(PACK3) })) + "</span>" +
-      '<a class="offer-rec" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + "?text=" + encodeURIComponent(t("wa.rec")) + '">' + esc(t("offer.rec")) + " →</a>" +
+      (REC_NOW ? '<a class="offer-rec" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + "?text=" + encodeURIComponent(t("wa.rec")) + '">' + esc(t("offer.rec")) + " →</a>" : "") +
       (pre ? '<span class="offer-open">' + esc(t("opening", { d: longDate(new Date(OPENING)) })) + "</span>" : "");
   }
 
@@ -407,7 +429,7 @@
       '<div class="cls-time"><b>' + hm(s.h) + "</b><span>" + ap(s.h) + "</span></div>" +
       '<div class="cls-card"><div class="cls-top"><h4>' + esc(cname(s)) + "</h4></div>" +
       '<p class="cls-meta">' + esc(t("with", { name: s.who })) + (isLast(s) ? ' · <span class="low">' + esc(t("last")) + "</span>" : "") + "</p>" +
-      '<div class="spa-band">' + IC.drop + "<span>" + esc(t("spaBand", { e: until(s.h) })) + "</span></div>" +
+      (recOn(s.day) ? '<div class="spa-band">' + IC.drop + "<span>" + esc(t("spaBand", { e: until(s.h) })) + "</span></div>" : "") +
       '<div class="cls-foot">' + priceHTML(s) + action + "</div></div></article>";
   }
 
@@ -426,7 +448,7 @@
     var cls = "cell el-" + s.el + (s.left <= 0 && !s.mine ? " is-full" : "") + (s.mine ? " is-booked" : "") + (matches(s) ? "" : " is-dim");
     return '<button type="button" class="' + cls + '" data-book="' + s.id + '"' + (dis ? " disabled" : "") + ' aria-label="' + esc(label) + '">' +
       '<span class="nm">' + esc(cname(s)) + '</span><span class="who">' + esc(s.who) + "</span>" +
-      '<span class="bot"><span class="spots' + (isLast(s) ? " low" : "") + '">' + esc(st) + '</span><span class="spa-mini">' + esc(t("spaMini")) + "</span></span></button>";
+      '<span class="bot"><span class="spots' + (isLast(s) ? " low" : "") + '">' + esc(st) + "</span>" + (recOn(s.day) ? '<span class="spa-mini">' + esc(t("spaMini")) + "</span>" : "") + "</span></button>";
   }
 
   function renderGrid() {
@@ -484,7 +506,7 @@
     return '<div class="sum el-' + s.el + '"><h3>' + esc(cname(s)) + "</h3>" +
       "<p>" + esc(cap1(longDate(s.day))) + " · " + esc(t("with", { name: s.who })) + "</p>" +
       '<ol class="tl"><li><b>' + range(s.h, s.h + 1) + "</b>" + esc(cname(s)) + "</li>" +
-      '<li class="spa"><b>' + esc(t("spa.until", { e: until(s.h) })) + "</b>" + esc(t("spa.tl")) + "</li></ol></div>";
+      (recOn(s.day) ? '<li class="spa"><b>' + esc(t("spa.until", { e: until(s.h) })) + "</b>" + esc(t("spa.tl")) + "</li>" : "") + "</ol></div>";
   }
   function totHTML(s) {
     return '<div class="tot"><small>' + esc(t("total")) + "</small><b>" + money(total(s)) + "</b>" + (total(s) < regOf(s) ? "<s>" + money(regOf(s)) + "</s>" : "") + "</div>";
@@ -492,12 +514,12 @@
   function linesHTML(s, b) {
     var chosen = packChosen(b);
     if (chosen) return '<ul class="lines"><li><span>' + esc(planName(chosen)) + "<br><small>" + esc(t("opt.packSub", { m: (chosen.classes || 1) - 1, d: chosen.days || 7 })) + "</small></span><b>" + money(chosen.price) + "</b></li>" +
-      "<li><span>" + esc(t("l.spa")) + "</span><b>" + esc(t("l.free")) + "</b></li>" +
+      (recOn(s.day) ? "<li><span>" + esc(t("l.spa")) + "</span><b>" + esc(t("l.free")) + "</b></li>" : "") +
       "<li><b>" + esc(t("total")) + "</b><b>" + money(total(s)) + "</b></li></ul>";
     var p = priceOf(s), reg = Math.max(regOf(s), p);
     return '<ul class="lines"><li><span>' + esc(cname(s)) + "<br><small>" + esc(cap1(fmt(s.day, { weekday: "short", day: "numeric", month: "short" }))) + ", " + hm(s.h) + " " + ap(s.h) + "</small></span><b>" + money(reg) + "</b></li>" +
       (p < reg ? "<li><span>" + esc(t("l.found")) + "</span><b>−" + money(reg - p) + "</b></li>" : "") +
-      "<li><span>" + esc(t("l.spa")) + "</span><b>" + esc(t("l.free")) + "</b></li>" +
+      (recOn(s.day) ? "<li><span>" + esc(t("l.spa")) + "</span><b>" + esc(t("l.free")) + "</b></li>" : "") +
       (b.promo ? "<li><span>" + esc(t("l.code", { c: PROMO })) + "</span><b>−" + money(p) + "</b></li>" : "") +
       "<li><b>" + esc(t("total")) + "</b><b>" + money(total(s)) + "</b></li></ul>";
   }
@@ -558,7 +580,7 @@
       if (b.expired) html += '<p class="alert" role="alert">' + esc(t("expired")) + "</p>";
       if (b.fail) html += '<p class="alert" role="alert">' + esc(t(b.fail)) + "</p>";
       html += '<h2 id="sheetTitle">' + esc(t("p1.title")) + "</h2>" + summaryHTML(s) +
-        '<p class="spa-note">' + IC.drop + "<span>" + esc(t("spa.note")) + "</span></p>";
+        (recOn(s.day) ? '<p class="spa-note">' + IC.drop + "<span>" + esc(t("spa.note")) + "</span></p>" : "");
       if (DEMO) {
         html += '<div class="promo"><button type="button" class="link-btn" id="promoToggle" aria-expanded="' + b.showPromo + '">' + esc(t("promo.q")) + "</button>" +
           (b.showPromo ? '<div class="promo-row"><input type="text" id="promoIn" autocomplete="off" aria-label="' + esc(t("promo.ph")) + '" placeholder="' + esc(t("promo.ph")) + '" value="' + (b.promo ? PROMO : "") + '">' +
@@ -603,14 +625,14 @@
     } else if (!PAY) {
       html += '<div class="done-ic wa-ic">' + IC.wa + '</div><h2 id="sheetTitle">' + esc(t("p4.title")) + "</h2>" +
         '<p style="color:var(--ink-2);margin:-6px 0 18px">' + esc(t("p4.text")) + "</p>" + summaryHTML(s) +
-        '<div class="bring"><h3>' + esc(t("bring")) + "</h3><ul><li>" + esc(t("b1")) + "</li><li>" + esc(t("b2")) + "</li><li>" + esc(t("b3")) + "</li><li>" + esc(t("b4")) + "</li></ul></div>" +
+        '<div class="bring"><h3>' + esc(t("bring")) + "</h3><ul><li>" + esc(t("b1")) + "</li><li>" + esc(t("b2")) + "</li>" + (recOn(s.day) ? "<li>" + esc(t("b3")) + "</li>" : "") + "<li>" + esc(t("b4")) + "</li></ul></div>" +
         '<div class="done-actions"><a class="btn btn-primary" href="' + esc(waURL(s, b)) + '" target="_blank" rel="noopener">' + IC.wa + esc(t("pre.again")) + '</a><a class="btn btn-ghost" href="/location">' + esc(t("getHere")) + "</a></div>";
       f = '<button type="button" class="btn btn-ghost btn-wide" id="doneBtn">' + esc(t("done")) + "</button>";
     } else {
       html += '<div class="done-ic">' + IC.check + '</div><h2 id="sheetTitle">' + esc(t("p4.title")) + "</h2>" +
         '<p style="color:var(--ink-2);margin:-6px 0 18px">' + esc(t("p4.text", { email: b.f.email })) + "</p>" + pricedHTML(b) + summaryHTML(s) +
         '<p class="ref">' + esc(t("ref")) + " <b>" + esc(b.ref) + "</b></p>" +
-        '<div class="bring"><h3>' + esc(t("bring")) + "</h3><ul><li>" + esc(t("b1")) + "</li><li>" + esc(t("b2")) + "</li><li>" + esc(t("b3")) + "</li><li>" + esc(t("b4")) + "</li></ul></div>" +
+        '<div class="bring"><h3>' + esc(t("bring")) + "</h3><ul><li>" + esc(t("b1")) + "</li><li>" + esc(t("b2")) + "</li>" + (recOn(s.day) ? "<li>" + esc(t("b3")) + "</li>" : "") + "<li>" + esc(t("b4")) + "</li></ul></div>" +
         '<div class="done-actions"><button type="button" class="btn btn-primary" id="icsBtn">' + IC.cal + esc(t("ics")) + '</button><a class="btn btn-ghost" href="/location">' + esc(t("getHere")) + "</a></div>";
       f = '<button type="button" class="btn btn-ghost btn-wide" id="doneBtn">' + esc(t("done")) + "</button>";
     }
@@ -794,7 +816,7 @@
     function z(d) { return new Date(d.getTime() + TZ_MS).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
     var end = new Date(s.start.getTime() + HOUR);   /* the calendar holds the class hour only; the spa is optional */
     var title = cname(s) + " · Element Health Club";
-    var desc = t("ics.desc") + " " + t("ics.spa", { e: until(s.h) }) + " " + t("ref") + ": " + b.ref;
+    var desc = t("ics.desc") + " " + (recOn(s.day) ? t("ics.spa", { e: until(s.h) }) + " " : "") + t("ref") + ": " + b.ref;
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Element Health Club//Schedule//ES", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
       "UID:" + b.ref + "@elementhealthclub.com", "DTSTAMP:" + z(new Date(Date.now() - TZ_MS)), "DTSTART:" + z(s.start), "DTEND:" + z(end),
       "SUMMARY:" + title.replace(/[,;]/g, "\\$&"), "DESCRIPTION:" + desc.replace(/[,;]/g, "\\$&"), "LOCATION:Element Health Club\\, Tv 39D #74-105 Piso 4\\, Laureles - Estadio\\, Medellín",

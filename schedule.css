@@ -331,3 +331,6 @@ input[aria-invalid="true"] { border-color: var(--clay); }
 /* step 4: how the class was paid for (free first class, a pack, a membership) */
 .priced { background: var(--forest-soft); color: var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; font-weight: 600; margin: 0 0 16px; }
 .first-hint { margin-top: 12px; }
+
+/* anything marked hidden stays hidden, whatever its layout */
+.ritual[hidden], .know li[hidden], [hidden] { display: none !important; }
