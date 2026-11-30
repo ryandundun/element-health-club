@@ -229,7 +229,7 @@
   var WEEK = [
     { 6: ["pil", "Camila"], 7: ["hiit", "Stefi"], 8: ["tramp", "Stefi"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Diana"] },           /* Monday */
     { 6: ["hiit", "Juan Pablo"], 7: ["pil", "Camila"], 8: ["tramp", "Juan Pablo"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] }, /* Tuesday (8:00 trampoline instructor to be confirmed) */
-    { 6: ["hiit", "Stefi"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 17: ["pil", "Camila"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] }, /* Wednesday */
+    { 6: ["hiit", "Stefi"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] }, /* Wednesday */
     { 6: ["hiit", "Juan Pablo"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] },     /* Thursday */
     { 6: ["hiit", "Stefi"], 8: ["tramp", "Stefi"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Diana"] },                                 /* Friday */
     { 8: ["tramp", "Stefi"], 9: ["hiit", "Juan Pablo"], 11: ["pil", "Camila"] }                                                           /* Saturday */
