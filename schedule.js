@@ -37,7 +37,7 @@
       "hero.title@norec": "Move for an hour. <em>Book in under a minute.</em>",
       "hero.lead@norec": "Every class is one hour, in small groups of 16 at most. Pick a time and reserve your spot in under a minute.",
       "how.s1b@norec": "Choose a day and time. Every class shows who's teaching.",
-      "offer.post@norec": "After that: {p} per class. First time at Element? 3 classes in 7 days for {k}.",
+      "offer.post@norec": "After that: {p} COP per class, with Recovery included once our sauna and cold plunge area opens.",
       "cta.text": "Book online in a minute, Recovery included. Questions first? Message us on WhatsApp.",
       "cta.text@norec": "Book online in a minute. Questions first? Message us on WhatsApp.",
       "meta.description@norec": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Your first class is free. Book online.",
@@ -52,7 +52,7 @@
       "ritual.s1": "Your class", "ritual.s1b": "One hour: HIIT, trampoline or mat pilates",
       "ritual.s2": "Sauna", "ritual.s2b": "Dry sauna",
       "ritual.s3": "Cold plunge", "ritual.s3b": "If you're up for it", "ritual.free": "Free · optional",
-      "offer.tag": "Your first class is free", "offer.post": "Recovery included. After that: day pass {p} (a class with recovery after, or recovery only). First time at Element? 3 classes in 7 days for {k}.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
+      "offer.mem": "Coming often? Memberships from $349,000 COP a month", "offer.tag": "Your first class is free", "offer.post": "After that: {p} COP per class, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
       "week.label": "Week", "week.this": "This week", "week.next": "Next week",
       "filter.label": "Filter classes", "filter.all": "All classes", "day.label": "Day",
       "sch.foot": "Closed on Sundays.",
@@ -123,7 +123,7 @@
       "hero.title@norec": "Una hora para moverte. <em>Reserva en menos de un minuto.</em>",
       "hero.lead@norec": "Cada clase dura una hora, en grupos de máximo 16 personas. Elige un horario y reserva tu cupo en menos de un minuto.",
       "how.s1b@norec": "Escoge el día y la hora. Cada clase muestra quién la dicta.",
-      "offer.post@norec": "Después: {p} por clase. ¿Primera vez en Element? 3 clases en 7 días por {k}.",
+      "offer.post@norec": "Después: {p} por clase, con Recovery incluido cuando abramos la zona húmeda.",
       "cta.text": "Reserva en línea en un minuto, con Recovery incluido. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "cta.text@norec": "Reserva en línea en un minuto. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "meta.description@norec": "Mira las clases de HIIT, trampolín y mat pilates de esta semana en Laureles, Medellín. Tu primera clase es gratis. Reserva en línea.",
@@ -138,7 +138,7 @@
       "ritual.s1": "Tu clase", "ritual.s1b": "Una hora: HIIT, trampolín o pilates en colchoneta",
       "ritual.s2": "Sauna", "ritual.s2b": "Sauna seco",
       "ritual.s3": "Cold plunge", "ritual.s3b": "Si te animas", "ritual.free": "Gratis · opcional",
-      "offer.tag": "Tu primera clase es gratis", "offer.post": "Con Recovery incluido. Después: pase de día {p} (una clase con Recovery después, o solo Recovery). ¿Primera vez en Element? 3 clases en 7 días por {k}.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
+      "offer.mem": "¿Vienes seguido? Membresías desde $349.000 al mes", "offer.tag": "Tu primera clase es gratis", "offer.post": "Después: {p} por clase, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
       "week.label": "Semana", "week.this": "Esta semana", "week.next": "Próxima semana",
       "filter.label": "Filtrar clases", "filter.all": "Todas las clases", "day.label": "Día",
       "sch.foot": "Los domingos cerramos.",
@@ -389,7 +389,7 @@
     var offer = $("offer");   /* the welcome offer: first class free, then the regular price or the 3-class pack */
     offer.hidden = false;
     offer.innerHTML = '<span class="offer-tag">' + esc(t("offer.tag")) + "</span><span>" + esc(t("offer.post", { p: money(PRICE_REG), k: money(PACK3) })) + "</span>" +
-      (REC_NOW ? '<a class="offer-rec" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUMBER + "?text=" + encodeURIComponent(t("wa.rec")) + '">' + esc(t("offer.rec")) + " →</a>" : "") +
+      '<a class="offer-mem" href="/memberships">' + esc(t("offer.mem")) + " →</a>" +
       (pre ? '<span class="offer-open">' + esc(t("opening", { d: longDate(new Date(OPENING)) })) + "</span>" : "");
   }
 

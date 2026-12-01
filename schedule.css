@@ -334,3 +334,8 @@ input[aria-invalid="true"] { border-color: var(--clay); }
 
 /* anything marked hidden stays hidden, whatever its layout */
 .ritual[hidden], .know li[hidden], [hidden] { display: none !important; }
+
+/* offer bar: tag, price line, then the memberships link on its own line */
+.offer > span:not(.offer-tag):not(.offer-open) { flex-basis: 100%; }
+.offer-mem { flex-basis: 100%; font-weight: 800; color: var(--brand); text-decoration: none; padding-top: 2px; }
+.offer-mem:hover { text-decoration: underline; }
