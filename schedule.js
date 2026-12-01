@@ -52,7 +52,7 @@
       "ritual.s1": "Your class", "ritual.s1b": "One hour: HIIT, trampoline or mat pilates",
       "ritual.s2": "Sauna", "ritual.s2b": "Dry sauna",
       "ritual.s3": "Cold plunge", "ritual.s3b": "If you're up for it", "ritual.free": "Free · optional",
-      "offer.mem": "Coming often? Memberships from $349,000 COP a month", "offer.tag": "Your first class is free", "offer.post": "After that: {p} COP per class, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
+      "offer.memq": "Coming often?", "offer.mem": "Memberships from $349,000 COP a month", "offer.tag": "Your first class is free", "offer.post": "After that: {p} COP per class, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
       "week.label": "Week", "week.this": "This week", "week.next": "Next week",
       "filter.label": "Filter classes", "filter.all": "All classes", "day.label": "Day",
       "sch.foot": "Closed on Sundays.",
@@ -138,7 +138,7 @@
       "ritual.s1": "Tu clase", "ritual.s1b": "Una hora: HIIT, trampolín o pilates en colchoneta",
       "ritual.s2": "Sauna", "ritual.s2b": "Sauna seco",
       "ritual.s3": "Cold plunge", "ritual.s3b": "Si te animas", "ritual.free": "Gratis · opcional",
-      "offer.mem": "¿Vienes seguido? Membresías desde $349.000 al mes", "offer.tag": "Tu primera clase es gratis", "offer.post": "Después: {p} por clase, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
+      "offer.memq": "¿Vienes seguido?", "offer.mem": "Membresías desde $349.000 al mes", "offer.tag": "Tu primera clase es gratis", "offer.post": "Después: {p} por clase, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
       "week.label": "Semana", "week.this": "Esta semana", "week.next": "Próxima semana",
       "filter.label": "Filtrar clases", "filter.all": "Todas las clases", "day.label": "Día",
       "sch.foot": "Los domingos cerramos.",
@@ -389,7 +389,7 @@
     var offer = $("offer");   /* the welcome offer: first class free, then the regular price or the 3-class pack */
     offer.hidden = false;
     offer.innerHTML = '<span class="offer-tag">' + esc(t("offer.tag")) + "</span><span>" + esc(t("offer.post", { p: money(PRICE_REG), k: money(PACK3) })) + "</span>" +
-      '<a class="offer-mem" href="/memberships">' + esc(t("offer.mem")) + " →</a>" +
+      '<div class="offer-cta"><span>' + esc(t("offer.memq")) + '</span><a class="offer-mem" href="/memberships">' + esc(t("offer.mem")) + "\u00a0→</a></div>" +
       (pre ? '<span class="offer-open">' + esc(t("opening", { d: longDate(new Date(OPENING)) })) + "</span>" : "");
   }
 
