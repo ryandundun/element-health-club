@@ -239,7 +239,9 @@
   /* one-off changes for a specific date: { "YYYY-MM-DD": { hour: [class, instructor] or null } }
      Until 15 December, Thursday pilates is at 6:00 and HIIT at 7:00. */
   var OVERRIDES = {
-    "2026-12-03": { 6: ["pil", "Camila"], 7: ["hiit", "Juan Pablo"] },
+    "2026-12-03": { 6: ["pil", "Camila"], 7: null },   /* morning HIIT off Thu 3, Fri 4, Sat 5 Dec */
+    "2026-12-04": { 7: null },
+    "2026-12-05": { 8: null },
     "2026-12-10": { 6: ["pil", "Camila"], 7: ["hiit", "Juan Pablo"] }
   };
   var HOLD_MS = 15 * 60 * 1000;   /* spot held while paying online */
@@ -306,7 +308,9 @@
     live.forEach(function (c) {
       var day = new Date(c.date + "T00:00:00Z"), i = Math.round((day.getTime() - mon) / DAY);
       if (i < 0 || i > 5 || day.getTime() < OPENING) return;
-      var h = +c.time.slice(0, 2), known = !!TYPES[c.type], mine = !!state.mine[c.id];
+      var h = +c.time.slice(0, 2);
+      if ((OVERRIDES[c.date] || {})[h] === null) return;   /* a class taken off here stays off even if Vorzal still lists it */
+      var known = !!TYPES[c.type], mine = !!state.mine[c.id];
       out.push({ id: c.id, day: day, di: i, h: h, type: known ? c.type : "other", el: known ? TYPES[c.type].el : "fire",
                  name: L() === "es" && c.name_es ? c.name_es : c.name, who: c.coach || "", start: new Date(day.getTime() + h * HOUR),
                  left: c.state === "full" ? 0 : c.left == null ? CAP : c.left, mine: mine,
