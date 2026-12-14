@@ -20,7 +20,7 @@
   var DEMO = /[?&]demo=1(&|$)/.test(location.search);
   /* Recovery (sauna and cold plunge after class) opens on this date. Classes before it don't show Recovery,
      and the page's Recovery copy switches on by itself from this day. */
-  var RECOVERY_FROM = Date.UTC(2026, 11, 15);
+  var RECOVERY_FROM = Date.UTC(2099, 0, 1);   /* Recovery not open yet: set to the opening date, e.g. Date.UTC(2026, 11, 22), and REC_LIVE = true in site.js */
   function recOn(day) { return day.getTime() >= RECOVERY_FROM; }
   var PAY = PAYMENTS_LIVE || DEMO;            /* show the pay-online flow; switched off if Vorzal can't be reached */
   var live = null;                            /* the classes Vorzal sent; null until they arrive */
@@ -37,7 +37,7 @@
       "hero.title@norec": "Move for an hour. <em>Book in under a minute.</em>",
       "hero.lead@norec": "Every class is one hour, in small groups of 16 at most. Pick a time and reserve your spot in under a minute.",
       "how.s1b@norec": "Choose a day and time. Every class shows who's teaching.",
-      "offer.post@norec": "Try 3 classes in 7 days for {k} COP, or pay {p} COP per class. Recovery is included once our sauna and cold plunge area opens.",
+      "offer.post@norec": "Try 3 classes in 7 days for {k} COP, or pay {p} COP per class.",
       "cta.text": "Book online in a minute, Recovery included. Questions first? Message us on WhatsApp.",
       "cta.text@norec": "Book online in a minute. Questions first? Message us on WhatsApp.",
       "meta.description@norec": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Book online.",
@@ -123,7 +123,7 @@
       "hero.title@norec": "Una hora para moverte. <em>Reserva en menos de un minuto.</em>",
       "hero.lead@norec": "Cada clase dura una hora, en grupos de máximo 16 personas. Elige un horario y reserva tu cupo en menos de un minuto.",
       "how.s1b@norec": "Escoge el día y la hora. Cada clase muestra quién la dicta.",
-      "offer.post@norec": "Prueba 3 clases en 7 días por {k}, o paga {p} por clase. Recovery queda incluido cuando abramos la zona húmeda.",
+      "offer.post@norec": "Prueba 3 clases en 7 días por {k}, o paga {p} por clase.",
       "cta.text": "Reserva en línea en un minuto, con Recovery incluido. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "cta.text@norec": "Reserva en línea en un minuto. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "meta.description@norec": "Mira las clases de HIIT, trampolín y mat pilates de esta semana en Laureles, Medellín. Reserva en línea.",

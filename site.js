@@ -8,6 +8,9 @@
     location.replace(moved[location.hash] + location.search);
     return;
   }
+  /* REC_LIVE: set to true when the sauna and cold plunge area opens, to bring back "Recovery after every class" everywhere.
+     (Also set RECOVERY_FROM in schedule.js to the opening date.) */
+  var REC_LIVE = false;
   var T = {
     en: {
       "hero.badge.k": "New here?",
@@ -16,7 +19,9 @@
       "perk.1.t": "3 classes in 7 days: $100,000 COP",
       "perk.1.d": "For first-timers. Book online in a minute.",
       "perk.2.t": "Recovery after every class",
+      "perk.2.t@norec": "HIIT, trampoline and pilates",
       "perk.2.d": "Sauna and cold plunge, up to 1 hour.",
+      "perk.2.d@norec": "One hour, mornings and evenings.",
       "perk.3.t": "Small groups",
       "perk.3.d": "16 people max per class.",
       "how.eyebrow": "How a visit works",
@@ -26,6 +31,7 @@
       "how.1.d": "Kettlebell HIIT, trampoline or mat pilates, in small groups of 16 at most.",
       "how.2.t": "Recover",
       "how.2.d": "Stay for a Recovery session in the sauna and cold plunge, up to an hour, included with your class.",
+      "how.2.d@norec": "Our sauna and cold plunge area is opening soon.",
       "how.3.t": "Refuel",
       "how.3.d": "A juice or a shake at the bar, looking out over the trees of Laureles.",
       "how.alt.1": "Trampoline class led by an Element instructor",
@@ -50,6 +56,7 @@
       "mem.eyebrow": "Memberships",
       "mem.title": "Founding prices, for the first to join.",
       "mem.move.d": "Unlimited classes, Recovery session after each",
+      "mem.move.d@norec": "Unlimited classes, Recovery after each once it opens",
       "mem.element.d": "Unlimited classes and Recovery any day",
       "mem.elite.d": "All of Element, plus two 90-minute massages a month",
       "mem.rp": "<b>Recovery Pass</b> · sauna and cold plunge only, no classes · <b>$249,000</b>",
@@ -63,6 +70,7 @@
       "faq.1.a": "Pick a class on the <a href=\"/schedule\">Classes</a> page and book and pay online in a minute. First time at Element? Try 3 classes in 7 days for $100,000 COP.",
       "faq.2.q": "What is Recovery?",
       "faq.2.a": "Our sauna and cold plunge area. After every class you can stay for a Recovery session of up to an hour, included. It is optional: stay ten minutes, the full hour or skip it.",
+      "faq.2.a@norec": "Our sauna and cold plunge area. It is opening soon, and we'll share the date here.",
       "faq.3.q": "How much does it cost?",
       "faq.3.a": "A day pass is $60,000 COP. New to Element? Try 3 classes in 7 days for $100,000 COP (first time only). Founding memberships start at $349,000 COP a month. <a href=\"/memberships\">See memberships</a>.",
       "faq.4.q": "Can I cancel my membership?",
@@ -99,6 +107,7 @@
       "hero.eyebrow": "Opening Wednesday, 2 December",
       "hero.title": "Where the body <em>finds its balance</em>",
       "hero.lead": "HIIT, trampoline and pilates classes, with a Recovery session included after every class: sauna and cold plunge. Then refuel at the juice bar. In Laureles, Medellín.",
+      "hero.lead@norec": "HIIT, trampoline and pilates classes in small groups. Then refuel at the juice bar. In Laureles, Medellín.",
       "hero.cta1": "Book your first class",
       "hero.cta2": "See memberships",
       "hero.note": "Founding memberships from $349,000 COP a month. No contract.",
@@ -154,6 +163,7 @@
       "welcome.eyebrow": "First time here?",
       "welcome.title": "3 classes <em>in 7 days.</em>",
       "welcome.text": "Try any three classes within a week for $100,000 COP, with Recovery in our sauna and cold plunge after each one. Book online in under a minute.",
+      "welcome.text@norec": "Try any three classes within a week for $100,000 COP. Book online in under a minute.",
       "welcome.cta": "Book my first class",
       "welcome.note": "The 3-class pack is for new clients, once per person.",
       "welcome.next.k": "Then decide",
@@ -172,6 +182,7 @@
       "rules.4.t": "Bring a guest",
       "rules.4.d": "Element and Elite include guest passes every month. Each pass covers one class for your guest.",
       "rules.single": "No membership? A <b>day pass is $60,000 COP</b>: a class with recovery after, or recovery only. <a href=\"/schedule\">See the classes.</a>",
+      "rules.single@norec": "No membership? <b>A class is $60,000 COP</b>. <a href=\"/schedule\">See the classes.</a>",
       "plans.recovery.sub": "Unlimited access to our sauna and cold plunge area. Classes are not included.", "rp.split": "Just here for the sauna and cold plunge?", "rp.tag": "No classes · sauna and plunge only", "rp.up": "Want classes too? <b>Element is $150,000 more</b> a month.",
       "plans.recovery.price": "$249,000",
       "plans.recovery.was": "$369,000",
@@ -181,12 +192,14 @@
       "plans.recovery.2": "Cold plunge, unlimited",
       "plans.recovery.3": "Come any day, Monday to Saturday", "plans.recovery.4": "Made for people who train elsewhere: runners, cyclists, athletes",
       "plans.move.sub": "Unlimited classes. A Recovery session included after every one.",
+      "plans.move.sub@norec": "Unlimited classes. Recovery after every one, once our sauna and cold plunge area opens.",
       "plans.move.price": "$349,000",
       "plans.move.was": "$499,000",
       "plans.move.save": "You save $150,000 a month",
       "wa.plan.move": "Hi, I'd like the Move membership at the founding price.",
       "plans.move.1": "Unlimited classes: kettlebell HIIT, trampoline and pilates",
       "plans.move.2": "Recovery session included after every class: sauna and cold plunge, up to 1 hour",
+      "plans.move.2@norec": "Recovery after every class once our sauna and cold plunge area opens, up to 1 hour",
       "plans.move.3": "Book online, Monday to Saturday",
       "plans.element.sub": "All of Element, one price.",
       "plans.element.price": "$399,000",
@@ -216,6 +229,7 @@
 
       "cta.title": "Come move <em>with us.</em>",
       "cta.text": "Book online in a minute, Recovery included. Questions first? Message us on WhatsApp.",
+      "cta.text@norec": "Book online in a minute. Questions first? Message us on WhatsApp.",
       "cta.whatsapp": "Message us on WhatsApp",
       "cta.email": "Send an email",
       "wa.text": "Hi, I'd like to book a visit to Element Health Club.",
@@ -229,7 +243,9 @@
       "perk.1.t": "3 clases en 7 días: $100.000",
       "perk.1.d": "Para tu primera vez. Reserva en línea en un minuto.",
       "perk.2.t": "Recovery después de cada clase",
+      "perk.2.t@norec": "HIIT, trampolín y pilates",
       "perk.2.d": "Sauna y cold plunge, hasta 1 hora.",
+      "perk.2.d@norec": "Una hora, en la mañana y en la noche.",
       "perk.3.t": "Grupos reducidos",
       "perk.3.d": "Máximo 16 personas por clase.",
       "how.eyebrow": "Así es una visita",
@@ -239,6 +255,7 @@
       "how.1.d": "HIIT con kettlebells, trampolín o mat pilates, en grupos de máximo 16 personas.",
       "how.2.t": "Recupérate",
       "how.2.d": "Quédate a una sesión de Recovery en el sauna y el cold plunge, hasta una hora, incluida con tu clase.",
+      "how.2.d@norec": "Nuestra zona húmeda, con sauna y cold plunge, abre muy pronto.",
       "how.3.t": "Recarga",
       "how.3.d": "Un jugo o un batido en la barra, con vista a los árboles de Laureles.",
       "how.alt.1": "Clase de trampolín guiada por una instructora de Element",
@@ -263,6 +280,7 @@
       "mem.eyebrow": "Membresías",
       "mem.title": "Precios fundadores para quienes se unen primero.",
       "mem.move.d": "Clases ilimitadas, sesión de Recovery después de cada una",
+      "mem.move.d@norec": "Clases ilimitadas, Recovery después de cada una cuando abra",
       "mem.element.d": "Clases ilimitadas y Recovery cualquier día",
       "mem.elite.d": "Todo Element, más dos masajes de 90 minutos al mes",
       "mem.rp": "<b>Recovery Pass</b> · solo sauna y cold plunge, sin clases · <b>$249.000</b>",
@@ -276,6 +294,7 @@
       "faq.1.a": "Elige una clase en <a href=\"/schedule\">Clases</a>, reserva y paga en línea en un minuto. ¿Primera vez en Element? Prueba 3 clases en 7 días por $100.000.",
       "faq.2.q": "¿Qué es Recovery?",
       "faq.2.a": "Nuestra zona húmeda, con sauna y cold plunge. Después de cada clase puedes quedarte a una sesión de Recovery de hasta una hora, incluida. Es opcional: quédate diez minutos, la hora completa o sigue tu día.",
+      "faq.2.a@norec": "Nuestra zona húmeda, con sauna y cold plunge. Abre muy pronto y aquí te contaremos la fecha.",
       "faq.3.q": "¿Cuánto cuesta?",
       "faq.3.a": "El pase de día cuesta $60.000. ¿Nuevo en Element? Prueba 3 clases en 7 días por $100.000 (solo la primera vez). Las membresías fundadoras van desde $349.000 al mes. <a href=\"/memberships\">Ver membresías</a>.",
       "faq.4.q": "¿Puedo cancelar mi membresía?",
@@ -312,6 +331,7 @@
       "hero.eyebrow": "Abrimos el miércoles 2 de diciembre",
       "hero.title": "Donde el cuerpo <em>encuentra su equilibrio</em>",
       "hero.lead": "Clases de HIIT, trampolín y pilates, con una sesión de Recovery incluida después de cada clase: sauna y cold plunge. Luego, recarga en la barra de jugos. En Laureles, Medellín.",
+      "hero.lead@norec": "Clases de HIIT, trampolín y pilates en grupos pequeños. Luego, recarga en la barra de jugos. En Laureles, Medellín.",
       "hero.cta1": "Reserva tu primera clase",
       "hero.cta2": "Ver membresías",
       "hero.note": "Membresías fundadoras desde $349.000 al mes. Sin permanencia.",
@@ -367,6 +387,7 @@
       "welcome.eyebrow": "¿Primera vez?",
       "welcome.title": "3 clases <em>en 7 días.</em>",
       "welcome.text": "Prueba tres clases en una semana por $100.000, con Recovery en nuestro sauna y cold plunge después de cada una. Reserva en línea en menos de un minuto.",
+      "welcome.text@norec": "Prueba tres clases en una semana por $100.000. Reserva en línea en menos de un minuto.",
       "welcome.cta": "Reservar mi primera clase",
       "welcome.note": "El pack de 3 clases es para nuevos clientes, una vez por persona.",
       "welcome.next.k": "Luego decides",
@@ -385,6 +406,7 @@
       "rules.4.t": "Trae un invitado",
       "rules.4.d": "Element y Elite incluyen pases de invitado cada mes. Cada pase cubre una clase para tu invitado.",
       "rules.single": "¿Sin membresía? El <b>pase de día cuesta $60.000</b>: una clase con Recovery después, o solo Recovery. <a href=\"/schedule\">Ver las clases.</a>",
+      "rules.single@norec": "¿Sin membresía? <b>Una clase cuesta $60.000</b>. <a href=\"/schedule\">Ver las clases.</a>",
       "plans.recovery.sub": "Acceso ilimitado a la zona húmeda: sauna y cold plunge. No incluye clases.", "rp.split": "¿Solo vienes por el sauna y el cold plunge?", "rp.tag": "Sin clases · solo zona húmeda", "rp.up": "¿Quieres clases también? <b>Element por $150.000 más</b> al mes.",
       "plans.recovery.price": "$249.000",
       "plans.recovery.was": "$369.000",
@@ -394,12 +416,14 @@
       "plans.recovery.2": "Cold plunge, sin límite",
       "plans.recovery.3": "Ven cualquier día, de lunes a sábado", "plans.recovery.4": "Ideal si ya entrenas en otro lado: corredores, ciclistas, deportistas",
       "plans.move.sub": "Clases ilimitadas. Sesión de Recovery incluida después de cada una.",
+      "plans.move.sub@norec": "Clases ilimitadas. Recovery después de cada una, cuando abramos la zona húmeda.",
       "plans.move.price": "$349.000",
       "plans.move.was": "$499.000",
       "plans.move.save": "Ahorras $150.000 al mes",
       "wa.plan.move": "Hola, quiero la membresía Move con precio fundador.",
       "plans.move.1": "Clases ilimitadas: HIIT con kettlebells, trampolín y pilates",
       "plans.move.2": "Sesión de Recovery incluida después de cada clase: sauna y cold plunge, hasta 1 hora",
+      "plans.move.2@norec": "Recovery después de cada clase cuando abramos la zona húmeda, hasta 1 hora",
       "plans.move.3": "Reserva en línea, de lunes a sábado",
       "plans.element.sub": "Todo Element, un solo precio.",
       "plans.element.price": "$399.000",
@@ -429,6 +453,7 @@
 
       "cta.title": "Ven a moverte <em>con nosotros.</em>",
       "cta.text": "Reserva en línea en un minuto, con Recovery incluido. ¿Tienes preguntas? Escríbenos por WhatsApp.",
+      "cta.text@norec": "Reserva en línea en un minuto. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "cta.whatsapp": "Escríbenos por WhatsApp",
       "cta.email": "Envíanos un correo",
       "wa.text": "Hola, quiero reservar una visita a Element Health Club.",
@@ -442,6 +467,12 @@
   function setLang(lang) {
     if (!T[lang]) lang = "en";
     var dict = T[lang];
+    if (!REC_LIVE) {   /* Recovery not open yet: use the "@norec" wording where there is one */
+      var nd = {}, k0;
+      for (k0 in dict) nd[k0] = dict[k0];
+      for (k0 in dict) if (k0.slice(-6) === "@norec") nd[k0.slice(0, -6)] = dict[k0];
+      dict = nd;
+    }
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
