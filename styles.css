@@ -267,7 +267,7 @@
   @media (max-width: 1080px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } .plan .sub { min-height: 0; } }
   @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
 
-  /* intro offer: 3-class pack for first-timers */
+  /* intro offer: grand opening class packs */
   .btn-forest { background: var(--forest); color: var(--forest-ink); }
   .welcome { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: stretch; background: var(--forest-soft); border-radius: 24px; padding: 40px; margin-bottom: 44px; }
   .welcome .eyebrow { color: var(--forest); }
@@ -281,6 +281,8 @@
   .welcome-t { font-family: var(--display); font-size: 27px; line-height: 1.1; margin-top: 8px; font-variant-numeric: lining-nums; }
   .welcome-p { font-family: var(--display); font-weight: 500; font-size: 36px; line-height: 1.1; margin-top: 6px; font-variant-numeric: lining-nums; font-variation-settings: "opsz" 18; }
   .welcome-s { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .welcome-packs { justify-content: space-evenly; gap: 0; }
+  .welcome-pack + .welcome-pack { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
   @media (max-width: 820px) { .welcome { grid-template-columns: 1fr; padding: 28px 22px; border-radius: 20px; } .welcome .btn { width: 100%; } }
 
   /* membership terms */

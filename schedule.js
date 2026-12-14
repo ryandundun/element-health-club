@@ -11,7 +11,6 @@
   var FOUNDING_END = OPENING;                 /* no founding class price: classes are $60.000 */
   var PRICE_REG = 60000;                      /* COP, regular price per class */
   var PRICE_FOUNDING = 40000;                 /* COP, founding price (unused while FOUNDING_END = OPENING) */
-  var PACK3 = 100000;                         /* COP, 3 classes in 7 days, shown in the welcome offer */
   var CAP = 16;                               /* spots per class */
   var LAST = 3;                               /* spot counts are never shown; "Last spots" appears at this many or fewer */
   var WA_NUMBER = "573106508588";             /* same number as site.js */
@@ -37,7 +36,7 @@
       "hero.title@norec": "Move for an hour. <em>Book in under a minute.</em>",
       "hero.lead@norec": "Every class is one hour, in small groups of 16 at most. Pick a time and reserve your spot in under a minute.",
       "how.s1b@norec": "Choose a day and time. Every class shows who's teaching.",
-      "offer.post@norec": "Try 3 classes in 7 days for {k} COP, or pay {p} COP per class.",
+      "offer.post@norec": "3 classes in 1 week for $160,000 COP or 5 classes in 10 days for $200,000 COP. A single class is {p} COP.",
       "cta.text": "Book online in a minute, Recovery included. Questions first? Message us on WhatsApp.",
       "cta.text@norec": "Book online in a minute. Questions first? Message us on WhatsApp.",
       "meta.description@norec": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Book online.",
@@ -52,7 +51,7 @@
       "ritual.s1": "Your class", "ritual.s1b": "One hour: HIIT, trampoline or mat pilates",
       "ritual.s2": "Sauna", "ritual.s2b": "Dry sauna",
       "ritual.s3": "Cold plunge", "ritual.s3b": "If you're up for it", "ritual.free": "Free · optional",
-      "offer.mem": "Coming often? Memberships from $349,000 COP a month", "offer.tag": "New to Element?", "offer.post": "Try 3 classes in 7 days for {k} COP, or pay {p} COP per class, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
+      "offer.mem": "Coming often? Memberships from $349,000 COP a month", "offer.tag": "Grand opening special", "offer.pack": "Get a pack on WhatsApp", "offer.packwa": "Hi, I'd like the Element grand opening special: (3 classes for $160,000 / 5 classes for $200,000).", "offer.post": "3 classes in 1 week for $160,000 COP or 5 classes in 10 days for $200,000 COP. A single class is {p} COP, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
       "week.label": "Week", "week.this": "This week", "week.next": "Next week",
       "filter.label": "Filter classes", "filter.all": "All classes", "day.label": "Day",
       "sch.foot": "Closed on Sundays.",
@@ -123,7 +122,7 @@
       "hero.title@norec": "Una hora para moverte. <em>Reserva en menos de un minuto.</em>",
       "hero.lead@norec": "Cada clase dura una hora, en grupos de máximo 16 personas. Elige un horario y reserva tu cupo en menos de un minuto.",
       "how.s1b@norec": "Escoge el día y la hora. Cada clase muestra quién la dicta.",
-      "offer.post@norec": "Prueba 3 clases en 7 días por {k}, o paga {p} por clase.",
+      "offer.post@norec": "3 clases en 1 semana por $160.000 o 5 clases en 10 días por $200.000. Una clase suelta: {p}.",
       "cta.text": "Reserva en línea en un minuto, con Recovery incluido. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "cta.text@norec": "Reserva en línea en un minuto. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "meta.description@norec": "Mira las clases de HIIT, trampolín y mat pilates de esta semana en Laureles, Medellín. Reserva en línea.",
@@ -138,7 +137,7 @@
       "ritual.s1": "Tu clase", "ritual.s1b": "Una hora: HIIT, trampolín o pilates en colchoneta",
       "ritual.s2": "Sauna", "ritual.s2b": "Sauna seco",
       "ritual.s3": "Cold plunge", "ritual.s3b": "Si te animas", "ritual.free": "Gratis · opcional",
-      "offer.mem": "¿Vienes seguido? Membresías desde $349.000 al mes", "offer.tag": "¿Primera vez en Element?", "offer.post": "Prueba 3 clases en 7 días por {k}, o paga {p} por clase, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
+      "offer.mem": "¿Vienes seguido? Membresías desde $349.000 al mes", "offer.tag": "Especial de gran apertura", "offer.pack": "Pide tu paquete por WhatsApp", "offer.packwa": "Hola, quiero el especial de gran apertura de Element: (3 clases por $160.000 / 5 clases por $200.000).", "offer.post": "3 clases en 1 semana por $160.000 o 5 clases en 10 días por $200.000. Una clase suelta: {p}, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
       "week.label": "Semana", "week.this": "Esta semana", "week.next": "Próxima semana",
       "filter.label": "Filtrar clases", "filter.all": "Todas las clases", "day.label": "Día",
       "sch.foot": "Los domingos cerramos.",
@@ -390,9 +389,10 @@
       chips += '<button type="button" class="chip el-' + TYPES[k].el + '" data-f="' + k + '" aria-pressed="' + (state.filter === k) + '"><i></i>' + esc(t("c." + k)) + "</button>";
     });
     $("chips").innerHTML = chips;
-    var offer = $("offer");   /* the welcome offer: the 3-class pack for first-timers, or the regular price */
+    var offer = $("offer");   /* the grand opening packs (bought on WhatsApp), or the regular price */
     offer.hidden = false;
-    offer.innerHTML = '<span class="offer-tag">' + esc(t("offer.tag")) + "</span><span>" + esc(t("offer.post", { p: money(PRICE_REG), k: money(PACK3) })) + "</span>" +
+    offer.innerHTML = '<span class="offer-tag">' + esc(t("offer.tag")) + "</span><span>" + esc(t("offer.post", { p: money(PRICE_REG) })) + "</span>" +
+      '<a class="offer-rec" href="https://wa.me/573106508588?text=' + encodeURIComponent(t("offer.packwa")) + '" target="_blank" rel="noopener">' + esc(t("offer.pack")) + " →</a>" +
       '<a class="offer-mem" href="/memberships">' + esc(t("offer.mem")) + " →</a>" +
       (pre ? '<span class="offer-open">' + esc(t("opening", { d: longDate(new Date(OPENING)) })) + "</span>" : "");
   }
