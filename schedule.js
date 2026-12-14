@@ -231,7 +231,7 @@
     { 6: ["hiit", "Stefi"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] }, /* Wednesday */
     { 6: ["hiit", "Juan Pablo"], 7: ["pil", "Camila"], 8: ["tramp", "Diana"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Stefi"] },     /* Thursday */
     { 7: ["hiit", "Stefi"], 8: ["tramp", "Stefi"], 18: ["hiit", "Juan Pablo"], 19: ["tramp", "Diana"] },                                 /* Friday */
-    { 8: ["hiit", "Juan Pablo"], 9: ["tramp", "Stefi"], 11: ["pil", "Camila"] }                                                           /* Saturday */
+    { 8: ["tramp", "Stefi"], 9: ["hiit", "Juan Pablo"], 11: ["pil", "Camila"] }                                                                  /* Saturday */
   ];
   /* classes that only start on a given date: "day-hour": "YYYY-MM-DD" (Camila's Monday 6:00 and Tuesday 7:00 pilates) */
   var STARTS = { "0-6": "2026-12-15", "1-7": "2026-12-15" };
@@ -309,6 +309,9 @@
       if (i < 0 || i > 5 || day.getTime() < OPENING) return;
       var h = +c.time.slice(0, 2);
       if ((OVERRIDES[c.date] || {})[h] === null) return;   /* a class taken off here stays off even if Vorzal still lists it */
+      /* Vorzal's title wins over its type field when they disagree (e.g. a class retitled but not retyped) */
+      var nm = String(c.name || "").toLowerCase(), ty = /trampol/.test(nm) ? "tramp" : /hiit|kettlebell/.test(nm) ? "hiit" : /pilates/.test(nm) ? "pil" : c.type;
+      if (TYPES[ty]) c.type = ty;
       var known = !!TYPES[c.type], mine = !!state.mine[c.id];
       out.push({ id: c.id, day: day, di: i, h: h, type: known ? c.type : "other", el: known ? TYPES[c.type].el : "fire",
                  name: L() === "es" && c.name_es ? c.name_es : c.name, who: c.coach || "", start: new Date(day.getTime() + h * HOUR),
