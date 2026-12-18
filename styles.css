@@ -626,3 +626,15 @@
   :root[data-theme="dark"] .plan[data-plan="move"] .btn { background: linear-gradient(180deg, #DA7650, #C25C34); color: #fff; box-shadow: 0 10px 28px -12px rgba(201,100,59,.7); }
   :root[data-theme="dark"] .plan[data-plan="elite"] .btn { background: #F3EDE3; color: #14100B; box-shadow: 0 10px 28px -12px rgba(243,237,227,.35); }
   :root[data-theme="dark"] .rp-buy .btn { background: linear-gradient(180deg, #3A86AA, #2A6787); color: #fff; box-shadow: 0 10px 28px -12px rgba(46,111,142,.8); }
+
+/* Studio membership (classes only): 4 plans in a row on wide screens */
+@media (min-width: 1081px) { .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } .plan { padding-inline: 22px; } }
+.mem-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1080px) { .mem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plan[data-plan="studio"] { --plan-c: #2E6A8A; }
+.plan[data-plan="studio"] .btn, :root[data-theme="dark"] .plan[data-plan="studio"] .btn { background: #2E6A8A; color: #fff; }
+:root[data-theme="dark"] .plan[data-plan="studio"] .btn { background: linear-gradient(180deg, #3B82A6, #2C6584); box-shadow: 0 10px 28px -12px rgba(59,130,166,.7); }
+.mem-card[data-plan="studio"] { --c: #2E6A8A; }
+.plan-up { margin: 4px 0 18px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.plan-up b { color: var(--ink); }
+@media (max-width: 600px) { .mem-grid { grid-template-columns: 1fr; } }
