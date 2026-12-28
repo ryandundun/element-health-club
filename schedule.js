@@ -8,7 +8,7 @@
 
   /* ---------- launch settings ---------- */
   var OPENING = Date.UTC(2026, 11, 2);        /* Wednesday 2 December 2026: first day of classes */
-  var FOUNDING_END = OPENING;                 /* no founding class price: classes are $60.000 */
+  var FOUNDING_END = OPENING;                 /* no founding class price: classes are $60.000 and the first class is free */
   var PRICE_REG = 60000;                      /* COP, regular price per class */
   var PRICE_FOUNDING = 40000;                 /* COP, founding price (unused while FOUNDING_END = OPENING) */
   var CAP = 16;                               /* spots per class */
@@ -36,10 +36,10 @@
       "hero.title@norec": "Move for an hour. <em>Book in under a minute.</em>",
       "hero.lead@norec": "Every class is one hour, in small groups of 16 at most. Pick a time and reserve your spot in under a minute.",
       "how.s1b@norec": "Choose a day and time. Every class shows who's teaching.",
-      "offer.post@norec": "3 classes in 1 week for $160,000 COP or 5 classes in 10 days for $200,000 COP. A single class is {p} COP.",
+      "offer.post@norec": "After that: 3 classes in 1 week for $160,000 COP or 5 classes in 10 days for $200,000 COP. A single class is {p} COP.",
       "cta.text": "Book online in a minute, Recovery included. Questions first? Message us on WhatsApp.",
       "cta.text@norec": "Book online in a minute. Questions first? Message us on WhatsApp.",
-      "meta.description@norec": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Book online.",
+      "meta.description@norec": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Your first class is free. Book online.",
       "meta.title": "Classes · Element Health Club",
       "meta.description": "See this week's HIIT, trampoline and mat pilates classes in Laureles, Medellín. Free, optional sauna and cold plunge after every class. Book and pay online.",
       "nav.schedule": "Classes", "nav.cta": "Book a class",
@@ -51,7 +51,7 @@
       "ritual.s1": "Your class", "ritual.s1b": "One hour: HIIT, trampoline or mat pilates",
       "ritual.s2": "Sauna", "ritual.s2b": "Dry sauna",
       "ritual.s3": "Cold plunge", "ritual.s3b": "If you're up for it", "ritual.free": "Free · optional",
-      "offer.mem": "Coming often? Memberships from $199,000 COP a month", "offer.tag": "Grand opening special", "offer.pack": "Get a pack on WhatsApp", "offer.packwa": "Hi, I'd like the Element grand opening special: (3 classes for $160,000 / 5 classes for $200,000).", "offer.post": "3 classes in 1 week for $160,000 COP or 5 classes in 10 days for $200,000 COP. A single class is {p} COP, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
+      "offer.mem": "Coming often? Memberships from $199,000 COP a month", "offer.tag": "Your first class is free", "offer.pack": "Get a pack on WhatsApp", "offer.packwa": "Hi, I'd like the Element grand opening special: (3 classes for $160,000 / 5 classes for $200,000).", "offer.post": "After that: 3 classes in 1 week for $160,000 COP or 5 classes in 10 days for $200,000 COP. A single class is {p} COP, with Recovery included.", "offer.rec": "Recovery only? Message us", "firstFree": "1st class free",
       "week.label": "Week", "week.this": "This week", "week.next": "Next week",
       "filter.label": "Filter classes", "filter.all": "All classes", "day.label": "Day",
       "sch.foot": "Closed on Sundays.",
@@ -81,7 +81,7 @@
       "free.pack": "Booked with your pack: {left} left to book by {date}.", "free.packLast": "Booked with your pack: this is its last class.",
       "bought.pack": "Your pack is on: book your other {left} classes by {date} with this same WhatsApp number, and they're free.",
       "firstHint": "First time at Element? Your first class is free: we check your number on the next step.", "switching": "Updating…",
-      "promo.q": "Have a code?", "promo.ph": "Code", "promo.apply": "Apply", "promo.ok": "Code applied.",
+      "promo.q": "Have a code?", "promo.ph": "Code", "promo.apply": "Apply", "promo.ok": "First class free applied.",
       "promo.bad": "That code isn't valid.", "promo.hint": "Mockup: try PRIMERA",
       "total": "Total", "continue": "Continue", "back": "Back", "toPay": "Continue to payment",
       "expired": "Your hold ran out, so the spot was released. Check the class and try again.",
@@ -122,10 +122,10 @@
       "hero.title@norec": "Una hora para moverte. <em>Reserva en menos de un minuto.</em>",
       "hero.lead@norec": "Cada clase dura una hora, en grupos de máximo 16 personas. Elige un horario y reserva tu cupo en menos de un minuto.",
       "how.s1b@norec": "Escoge el día y la hora. Cada clase muestra quién la dicta.",
-      "offer.post@norec": "3 clases en 1 semana por $160.000 o 5 clases en 10 días por $200.000. Una clase suelta: {p}.",
+      "offer.post@norec": "Después: 3 clases en 1 semana por $160.000 o 5 clases en 10 días por $200.000. Una clase suelta: {p}.",
       "cta.text": "Reserva en línea en un minuto, con Recovery incluido. ¿Tienes preguntas? Escríbenos por WhatsApp.",
       "cta.text@norec": "Reserva en línea en un minuto. ¿Tienes preguntas? Escríbenos por WhatsApp.",
-      "meta.description@norec": "Mira las clases de HIIT, trampolín y mat pilates de esta semana en Laureles, Medellín. Reserva en línea.",
+      "meta.description@norec": "Mira las clases de HIIT, trampolín y mat pilates de esta semana en Laureles, Medellín. Tu primera clase es gratis. Reserva en línea.",
       "meta.title": "Clases · Element Health Club",
       "meta.description": "Consulta las clases de HIIT, trampolín y pilates en colchoneta de esta semana en Laureles, Medellín. Sauna y cold plunge gratis y opcionales después de cada clase. Reserva y paga en línea.",
       "nav.schedule": "Clases", "nav.cta": "Reserva tu clase",
@@ -137,7 +137,7 @@
       "ritual.s1": "Tu clase", "ritual.s1b": "Una hora: HIIT, trampolín o pilates en colchoneta",
       "ritual.s2": "Sauna", "ritual.s2b": "Sauna seco",
       "ritual.s3": "Cold plunge", "ritual.s3b": "Si te animas", "ritual.free": "Gratis · opcional",
-      "offer.mem": "¿Vienes seguido? Membresías desde $199.000 al mes", "offer.tag": "Especial de gran apertura", "offer.pack": "Pide tu paquete por WhatsApp", "offer.packwa": "Hola, quiero el especial de gran apertura de Element: (3 clases por $160.000 / 5 clases por $200.000).", "offer.post": "3 clases en 1 semana por $160.000 o 5 clases en 10 días por $200.000. Una clase suelta: {p}, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
+      "offer.mem": "¿Vienes seguido? Membresías desde $199.000 al mes", "offer.tag": "Tu primera clase es gratis", "offer.pack": "Pide tu paquete por WhatsApp", "offer.packwa": "Hola, quiero el especial de gran apertura de Element: (3 clases por $160.000 / 5 clases por $200.000).", "offer.post": "Después: 3 clases en 1 semana por $160.000 o 5 clases en 10 días por $200.000. Una clase suelta: {p}, con Recovery incluido.", "offer.rec": "¿Solo Recovery? Escríbenos", "firstFree": "1ª clase gratis",
       "week.label": "Semana", "week.this": "Esta semana", "week.next": "Próxima semana",
       "filter.label": "Filtrar clases", "filter.all": "Todas las clases", "day.label": "Día",
       "sch.foot": "Los domingos cerramos.",
@@ -167,7 +167,7 @@
       "free.pack": "Reservada con tu paquete: te quedan {left} para reservar hasta el {date}.", "free.packLast": "Reservada con tu paquete: es su última clase.",
       "bought.pack": "Tu paquete está activo: reserva tus otras {left} clases hasta el {date} con este mismo número de WhatsApp, y son gratis.",
       "firstHint": "¿Primera vez en Element? Tu primera clase es gratis: revisamos tu número en el siguiente paso.", "switching": "Actualizando…",
-      "promo.q": "¿Tienes un código?", "promo.ph": "Código", "promo.apply": "Aplicar", "promo.ok": "Código aplicado.",
+      "promo.q": "¿Tienes un código?", "promo.ph": "Código", "promo.apply": "Aplicar", "promo.ok": "Primera clase gratis aplicada.",
       "promo.bad": "Ese código no es válido.", "promo.hint": "Maqueta: prueba con PRIMERA",
       "total": "Total", "continue": "Continuar", "back": "Atrás", "toPay": "Continuar al pago",
       "expired": "Se acabó el tiempo de reserva y el cupo se liberó. Revisa la clase e inténtalo de nuevo.",
@@ -392,7 +392,7 @@
       chips += '<button type="button" class="chip el-' + TYPES[k].el + '" data-f="' + k + '" aria-pressed="' + (state.filter === k) + '"><i></i>' + esc(t("c." + k)) + "</button>";
     });
     $("chips").innerHTML = chips;
-    var offer = $("offer");   /* the grand opening packs (bought on WhatsApp), or the regular price */
+    var offer = $("offer");   /* the welcome offer: first class free, then the grand opening packs (WhatsApp) or the regular price */
     offer.hidden = false;
     offer.innerHTML = '<span class="offer-tag">' + esc(t("offer.tag")) + "</span><span>" + esc(t("offer.post", { p: money(PRICE_REG) })) + "</span>" +
       '<a class="offer-rec" href="https://wa.me/573106508588?text=' + encodeURIComponent(t("offer.packwa")) + '" target="_blank" rel="noopener">' + esc(t("offer.pack")) + " →</a>" +
@@ -423,7 +423,7 @@
 
   function priceHTML(s) {
     var p = priceOf(s);
-    return '<span class="price">' + (p < regOf(s) ? "<s>" + money(regOf(s)) + "</s>" : "") + money(p) + "<small>COP</small>" + "" + "</span>";
+    return '<span class="price">' + (p < regOf(s) ? "<s>" + money(regOf(s)) + "</s>" : "") + money(p) + "<small>COP</small>" + (p > 0 ? "<em>" + esc(t("firstFree")) + "</em>" : "") + "</span>";
   }
 
   function cardHTML(s) {
@@ -595,7 +595,7 @@
             (b.promoMsg ? '<p class="msg ' + (b.promo ? "ok" : "bad") + '" role="status">' + esc(t(b.promoMsg)) + "</p>" : "") +
             '<p class="hint">' + esc(t("promo.hint")) + "</p>" : "") + "</div>";
       }
-      if (false && live && PAY && FIRST_FREE) html +=   /* first class free is off */ '<p class="hint first-hint">' + esc(t("firstHint")) + "</p>";
+      if (live && PAY && FIRST_FREE) html += '<p class="hint first-hint">' + esc(t("firstHint")) + "</p>";
       f = totHTML(s) + '<button type="button" class="btn btn-primary" data-go="2">' + esc(t("continue")) + "</button>";
     } else if (b.step === 2) {
       var e = b.errs;
